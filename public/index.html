@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UltraScreen | Screen Sharing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo"><span>U</span> UltraScreen</div>
+  <div class="online"><i></i> Sistema online</div>
+</header>
+
+<main>
+  <section id="home" class="hero">
+    <div class="tag">COMPARTILHAMENTO EM TEMPO REAL</div>
+
+    <h1>Compartilhe sua tela.<br>
+      <span>Sem complicação.</span>
+    </h1>
+
+    <p>Crie uma sala privada e convide pessoas para assistir à sua transmissão.</p>
+
+    <button id="createBtn" class="primary">Criar sala +</button>
+
+    <div class="join">
+      <input id="roomCode" maxlength="5" placeholder="Digite o código">
+      <button id="joinBtn">Entrar na sala</button>
+    </div>
+  </section>
+
+  <section id="room" class="room hidden">
+    <div class="room-header">
+      <div>
+        <div class="tag">SUA SALA PRIVADA</div>
+        <h2>Central de transmissão</h2>
+      </div>
+      <span class="status" id="status">Aguardando</span>
+    </div>
+
+    <div class="room-info">
+      <div>
+        <small>CÓDIGO DA SALA</small>
+        <h1 id="codeDisplay">-----</h1>
+      </div>
+      <button id="copyBtn">Copiar convite</button>
+    </div>
+
+    <div class="screen">
+      <video id="screenVideo" autoplay playsinline muted></video>
+      <div id="placeholder">
+        <div class="monitor">▣</div>
+        <h3>Aguardando transmissão</h3>
+        <p>A tela compartilhada aparecerá aqui.</p>
+      </div>
+    </div>
+
+    <div class="room-footer">
+      <span id="roleText">Criador da sala</span>
+      <span><b id="participants">1</b> participantes</span>
+    </div>
+
+    <div class="controls">
+      <button id="startBtn" class="primary">Iniciar transmissão</button>
+      <button id="stopBtn" class="secondary hidden">Parar transmissão</button>
+      <button id="leaveBtn" class="secondary">Sair da sala</button>
+      <button id="deleteBtn" class="danger hidden">Excluir sala</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>ULTRASCREEN © 2026</span>
+  <span>Compartilhamento privado de tela</span>
+</footer>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
